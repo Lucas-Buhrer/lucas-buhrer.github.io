@@ -284,6 +284,86 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(-
 .pp-group[hidden]{display:none}
 .pp-group.show{animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) both}
 .pp-group .plans{margin-top:34px}
+.plans.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;margin-left:auto;margin-right:auto}
+/* ===== planos que viram (ficha da missão) ===== */
+.plan.fx{padding:0;background:none;animation:none;isolation:auto;perspective:1800px}
+.plan.fx .flip{position:relative;display:grid;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.75,.15,1)}
+.plan.fx .face{grid-area:1/1;border-radius:28px;padding:2px;background:var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:100%}
+.plan.fx.hot .face.front{background:conic-gradient(from var(--a,0deg),var(--gold),var(--pink),var(--violet),var(--blue),var(--gold));animation:rot 6s linear infinite}
+.plan.fx .back{transform:rotateY(180deg);background:conic-gradient(from var(--a,0deg),rgba(255,213,138,.9),rgba(155,123,255,.7),rgba(122,162,255,.7),rgba(255,122,198,.7),rgba(255,213,138,.9));animation:rot 9s linear infinite;pointer-events:none}
+.plan.fx .front{pointer-events:auto}
+.plan.fx.on .flip{transform:rotateY(180deg)}
+.plan.fx.on .back{pointer-events:auto}.plan.fx.on .front{pointer-events:none}
+
+.plan.fx .badge{transition:opacity .4s}
+.plan.fx.on .badge{opacity:0}
+.pp-h .pp-flip{margin-left:auto}
+.pp-flip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 13px 6px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#c9cdeb;font:600 12.5px var(--body);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.pp-flip:hover{color:var(--ink);border-color:rgba(255,213,138,.5);background:rgba(255,213,138,.08)}
+.pp-flip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pp-flip svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.5}
+.pp-flip svg .sat{fill:var(--gold);stroke:none;transform-origin:12px 12px;animation:orbita 4s linear infinite}
+@keyframes orbita{to{transform:rotate(360deg)}}
+/* verso */
+.plan .body.bk{position:relative;overflow:hidden;background:radial-gradient(120% 70% at 85% 0%,rgba(155,123,255,.28),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(255,122,198,.16),transparent 65%),linear-gradient(170deg,#0d1030,#05060f)}
+.cosmos{position:absolute;inset:0;pointer-events:none;z-index:0}
+.cosmos:before{content:"";position:absolute;inset:-20px;background-image:
+ radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 72%,#fff,transparent),radial-gradient(1.4px 1.4px at 46% 34%,#ffe8b8,transparent),
+ radial-gradient(1px 1px at 64% 82%,#fff,transparent),radial-gradient(1px 1px at 78% 52%,#cdd6ff,transparent),radial-gradient(1.3px 1.3px at 90% 14%,#fff,transparent),
+ radial-gradient(1px 1px at 8% 56%,#cdd6ff,transparent),radial-gradient(1px 1px at 38% 92%,#fff,transparent),radial-gradient(1.2px 1.2px at 56% 8%,#fff,transparent),
+ radial-gradient(1px 1px at 84% 92%,#ffe8b8,transparent),radial-gradient(1px 1px at 22% 40%,#fff,transparent),radial-gradient(1px 1px at 70% 26%,#fff,transparent);
+ opacity:.75;animation:brilho 4s ease-in-out infinite alternate}
+@keyframes brilho{to{opacity:.35}}
+.gal{position:absolute;right:-110px;top:-120px;width:360px;height:360px;border-radius:50%;opacity:.8;
+ background:radial-gradient(circle,#fffbe8 0,#ffd58a 3%,rgba(255,184,107,.55) 8%,rgba(155,123,255,.18) 22%,transparent 34%),
+ conic-gradient(from 0deg,transparent 0 6%,rgba(155,123,255,.5) 12%,transparent 22% 31%,rgba(122,162,255,.42) 38%,transparent 48% 56%,rgba(255,122,198,.4) 63%,transparent 73% 81%,rgba(255,213,138,.4) 88%,transparent 97%);
+ -webkit-mask:radial-gradient(circle,#000 22%,transparent 68%);mask:radial-gradient(circle,#000 22%,transparent 68%);
+ filter:blur(2.5px);transform:rotateX(68deg) rotateZ(0deg);animation:galaxia 50s linear infinite}
+@keyframes galaxia{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.rkt{position:absolute;left:-10px;bottom:70px;width:30px;height:30px;opacity:0;transform:translate(0,0) rotate(45deg)}
+.rkt svg{width:100%;height:100%;fill:rgba(10,12,31,.6);stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,213,138,.7))}
+.rkt:after{content:"";position:absolute;left:50%;top:78%;width:3px;height:90px;margin-left:-1.5px;border-radius:3px;background:linear-gradient(180deg,rgba(255,184,107,.95),rgba(255,122,198,.5) 35%,transparent);transform-origin:top center;filter:blur(.5px)}
+.plan.fx.on .rkt{animation:lanca 2.2s .55s cubic-bezier(.55,0,.8,.3) both}
+@keyframes lanca{0%{opacity:0;transform:translate(0,0) rotate(45deg) scale(.7)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(560px,-520px) rotate(45deg) scale(1.05)}}
+.bk>*{position:relative;z-index:1}
+.bk>.cosmos{position:absolute;z-index:0}
+.bk-h{display:flex;align-items:center;gap:14px}
+.bk-h small{display:block;font:600 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.bk-h h3{font-size:24px;line-height:1.1}
+.bk-h .pp-flip{margin-left:auto;background:rgba(8,10,28,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.patch{flex:none;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(155,123,255,.45),rgba(10,12,31,.9) 70%);box-shadow:0 0 0 1px rgba(255,213,138,.35),0 0 24px -4px rgba(155,123,255,.6)}
+.patch svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.patch .ring{stroke:rgba(255,213,138,.75);stroke-width:1.4}
+.patch .ring2{stroke:rgba(255,213,138,.25);stroke-width:1;stroke-dasharray:2 3}
+.patch .orbit{stroke:rgba(122,162,255,.8);stroke-width:1.3}
+.patch .ship{stroke:var(--ink);stroke-width:1.6;fill:rgba(10,12,31,.85)}
+.patch .win{fill:var(--gold);stroke:none}
+.patch .fire{stroke:#ffb86b;stroke-width:1.6;animation:chama .5s ease-in-out infinite alternate}
+.patch .st{fill:#fff;stroke:none}
+@keyframes chama{to{opacity:.45}}
+.bk-lead{margin:18px 0 6px;font:600 17px/1.45 var(--body);color:var(--ink)}
+.bk-list{list-style:none;padding:0;margin:12px 0 26px;display:grid;gap:13px}
+.bk-list li{position:relative;padding-left:26px;font-size:14.5px;line-height:1.5;color:#c9cdeb}
+.bk-list li:before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,var(--gold) 40%,rgba(255,213,138,0) 72%);box-shadow:0 0 10px rgba(255,213,138,.6)}
+.bk-list li:not(:last-child):after{content:"";position:absolute;left:7px;top:17px;bottom:-12px;width:1px;background:linear-gradient(rgba(255,213,138,.35),rgba(155,123,255,.15))}
+.plan .bk-list li{display:block;gap:0}
+.bk-list li>span{display:block}
+.bk-list b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.bk .btn{margin-top:auto}
+.btn.js-vira .mais{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;border:1.5px solid currentColor;font:700 15px/1 var(--body);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn.js-vira:hover .mais{transform:rotate(90deg)}
+.em-opc{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin:30px auto 0;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,213,138,.22);background:linear-gradient(90deg,rgba(255,213,138,.06),rgba(155,123,255,.06));color:#c9cdeb;font-size:14.5px;text-align:left}
+.em-opc svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.em-opc b{color:var(--gold);font-weight:600}
+@media (prefers-reduced-motion:reduce){
+  .plan.fx .flip,.plan.fx.on .flip,.plan.fx:hover .flip{transform:none!important;transition:none}
+  .plan.fx .back{transform:none;opacity:0;transition:opacity .35s}
+  .plan.fx .front{transition:opacity .35s}
+  .plan.fx.on .back{opacity:1}.plan.fx.on .front{opacity:0}
+  .gal,.rkt,.cosmos:before,.pp-flip svg .sat,.patch .fire{animation:none!important}
+}
+
+
 .pp-h{display:flex;align-items:center;gap:14px;margin-bottom:4px}
 .pp-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,rgba(255,213,138,.35),rgba(155,123,255,.15))}
 .pp-ic svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -321,6 +401,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(-
 .em-p.hot{border-color:rgba(122,162,255,.55);background:linear-gradient(160deg,rgba(122,162,255,.12),rgba(17,20,45,.7) 60%)}
 .em-p h3{font:600 15px var(--body);color:#c9cdeb}
 .em-p .v{font:700 30px/1.1 var(--disp);letter-spacing:-.02em;margin-top:6px}
+.em-s{margin:4px 0 0;font-size:13px;color:var(--mute)}
 .em-p .v small{font:500 14px var(--body);color:var(--mute)}
 .em-p.hot .badge{position:absolute;top:-11px;right:16px;background:var(--blue);color:#06102e;font:700 11px var(--body);padding:4px 10px;border-radius:999px}
 .em-note{list-style:none;padding:0;color:var(--mute);font-size:14px;margin:16px 0 24px;display:grid;gap:6px}
@@ -359,8 +440,27 @@ details p{color:var(--mute);margin:12px 0 0}
   box-shadow:0 -30px 120px rgba(122,162,255,.35),inset 0 30px 80px rgba(200,215,255,.25)}
 .planet:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 0%,transparent 0 40px,rgba(255,255,255,.025) 40px 42px)}
 
-footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--mute);font-size:14px;background:rgba(5,6,15,.7)}
-footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer{position:relative;padding:64px 0 28px;color:var(--mute);font-size:15px;background:linear-gradient(180deg,rgba(10,12,31,.85),#05060f)}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,213,138,.55),rgba(155,123,255,.55),rgba(122,162,255,.4),transparent)}
+.ft{display:grid;grid-template-columns:1.4fr .8fr 1.2fr;gap:48px;align-items:start}
+.ft-logo{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:700 22px var(--disp);letter-spacing:-.02em}
+.ft-brand p{margin:14px 0 0;max-width:320px;line-height:1.6}
+.ft-brand .ft-by{margin-top:8px;font-size:13.5px;color:#7d83a8}
+.ft-col{display:flex;flex-direction:column;gap:12px}
+.ft-col h4{margin:4px 0 4px;font:600 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ft-col a{color:#c9cdeb;text-decoration:none;width:fit-content;transition:color .25s}
+.ft-col a:hover{color:var(--ink)}
+.ft-wa{display:flex!important;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;border:1px solid rgba(255,213,138,.25);background:linear-gradient(135deg,rgba(255,213,138,.08),rgba(155,123,255,.06));transition:border-color .3s,transform .3s}
+.ft-wa:hover{border-color:rgba(255,213,138,.55);transform:translateY(-2px)}
+.ft-wa svg{flex:none;width:30px;height:30px;fill:var(--gold)}
+.ft-wa b{display:block;color:var(--ink);font:600 18px var(--body);letter-spacing:.01em}
+.ft-wa small{display:block;font-size:13px;color:var(--mute)}
+.ft-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:#7d83a8}
+.ft-top{display:inline-flex;align-items:center;gap:8px;color:#c9cdeb;text-decoration:none}
+.ft-top svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ft-top:hover{color:var(--ink)}.ft-top:hover svg{transform:translateY(-3px)}
+@media (max-width:860px){.ft{grid-template-columns:1fr 1fr;gap:36px}.ft-brand{grid-column:1/-1}}
+@media (max-width:560px){footer{padding:52px 0 110px}.ft{grid-template-columns:1fr;gap:32px}.ft-bar{flex-direction:column;align-items:flex-start;margin-top:36px}}
 
 .wa{position:fixed;right:20px;bottom:20px;z-index:40;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 10px 30px -6px rgba(255,190,110,.7);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .35s}
 .wa.show{opacity:1;transform:none;pointer-events:auto}
@@ -429,7 +529,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   .cmp-list li{padding:8px 0;font-size:15px;gap:10px}
   .cmp-list svg{width:17px;height:17px}
   .pf-sw,.ps-sw{display:flex;width:100%}
-  .ps-sw{display:grid;grid-template-columns:1fr 1fr;border-radius:22px}
+  .ps-sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:22px}
   .ps-sw button{border-radius:16px}
   .ps-sw .bar{left:14px;right:14px;bottom:5px}
   .pf-sw button,.ps-sw button{flex:1 1 0;padding:8px 14px;font-size:14px}
@@ -443,6 +543,8 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   .cmpt td:last-child:before{color:var(--gold)}
   .system{width:88%}
   .plans{grid-template-columns:1fr;gap:34px;max-width:560px;margin-left:auto;margin-right:auto}
+  .plans.two{grid-template-columns:1fr}
+  .em-opc{border-radius:16px;font-size:14px;padding:12px 16px}
   .addons{grid-template-columns:1fr}
   .sky-map .st text{display:none}
   .niche-list{display:flex}
@@ -455,7 +557,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 }
 </style>
 </head>
-<body>
+<body id="topo">
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <header class="top" id="top"><div class="in">
@@ -539,7 +641,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
     <article class="svx s1 rv"><div class="orb"><i></i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
       <h3>Site profissional</h3>
       <p>Um site sob medida para ser encontrado no Google e receber clientes no WhatsApp.</p>
-      <ul><li>Prévia grátis antes de fechar</li><li>Domínio .com.br e cadeado (SSL)</li><li>Manutenção mensal inclusa</li></ul>
+      <ul><li>Prévia grátis antes de fechar</li><li>Domínio .com.br e cadeado (SSL)</li><li>Hospedagem sem custo adicional</li></ul>
       <a class="go" href="#planos" data-tab="tab-lan">Ver os planos de site →</a>
     </article>
     <article class="svx s2 rv d1"><div class="orb"><i></i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
@@ -643,112 +745,59 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 <section class="pad" id="planos"><div class="in" style="text-align:center">
   <div class="kicker rv"><i></i>Planos</div>
   <h2 class="rv d1">Escolha a sua órbita</h2>
-  <p class="lead rv d2" style="margin-left:auto;margin-right:auto">Só o site, site com e-mail, só o e-mail ou um sistema feito para a sua rotina. Os planos de site incluem hospedagem, domínio e cadeado de segurança.</p>
   <div class="ps-sw rv" role="tablist" aria-label="Tipo de plano">
-    <button type="button" role="tab" id="tab-lan" aria-controls="pp-lan" aria-selected="true"><small>Lançamento</small>Só o site<span class="bar" aria-hidden="true"><i></i></span></button>
-    <button type="button" role="tab" id="tab-orb" aria-controls="pp-orb" aria-selected="false"><small>Órbita</small>Site + e-mail<span class="bar" aria-hidden="true"><i></i></span></button>
+    <button type="button" role="tab" id="tab-lan" aria-controls="pp-lan" aria-selected="true"><small>Sites</small>Atlas e Titan<span class="bar" aria-hidden="true"><i></i></span></button>
     <button type="button" role="tab" id="tab-email" aria-controls="pp-email" aria-selected="false"><small>E-mail</small>Só o e-mail<span class="bar" aria-hidden="true"><i></i></span></button>
     <button type="button" role="tab" id="tab-sis" aria-controls="pp-sys" aria-selected="false"><small>Sistemas</small>Sob medida<span class="bar" aria-hidden="true"><i></i></span></button>
   </div>
   <div class="pp-group" id="pp-lan" role="tabpanel" aria-labelledby="tab-lan">
-    <div class="plans" style="text-align:left">
-    <div class="plan rv"><div class="body">
+    <div class="plans two" style="text-align:left">
+    <div class="plan fx hot rv"><span class="badge">Pagamento único</span><div class="flip">
+      <div class="face front"><div class="body">
       <div class="pp-h"><span class="pp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5c3 2.2 4.5 5.6 4.5 9.5v4.5h-9V12c0-3.9 1.5-7.3 4.5-9.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.5 13.5L4.5 16v3l3-1.5M16.5 13.5l3 2.5v3l-3-1.5M10 16.5v2.5M14 16.5v2.5"/></svg></span><h3>Atlas</h3></div>
-      <p class="for">Para quem prefere pagar a criação e ter a menor mensalidade.</p>
-      <div class="price"><b>R$ 900</b><span>na criação</span></div>
-      <div class="plus">+ <b>R$ 79/mês</b> de manutenção</div>
+      <p class="for">Para quem prefere pagar uma vez e não ter mensalidade.</p>
+      <div class="price"><b>R$ 1.500</b><span>no Pix</span></div>
+      <div class="plus">ou em até <b>12x no cartão</b></div>
       <ul>
         <li>Site feito sob medida</li>
         <li>Prévia grátis antes de fechar</li>
-        <li>Até 2 rodadas de ajustes na criação</li>
-        <li>Hospedagem, domínio .com.br e cadeado (SSL)</li>
-        <li>1 alteração por mês (fotos, horários, textos)</li>
+        <li>Hospedagem e cadeado (SSL) sem custo adicional</li>
+        <li><span><b>30 dias de ajustes grátis</b> depois da entrega</span></li>
       </ul>
-      <a class="btn ghost js-wa" data-msg="Olá! Quero saber mais sobre o plano Atlas da Andromeda." href="#planos">Quero o Atlas</a>
+      <button type="button" class="btn gold js-vira" aria-controls="det-atlas" aria-expanded="false"><span class="mais" aria-hidden="true">+</span>Detalhes</button>
+      </div></div>
+      <div class="face back" id="det-atlas" aria-label="Detalhes do plano Atlas"><div class="body bk">
+        <div class="cosmos" aria-hidden="true"><span class="gal"></span><span class="rkt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5c3 2.2 4.5 5.6 4.5 9.5v4.5h-9V12c0-3.9 1.5-7.3 4.5-9.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.5 13.5L4.5 16v3l3-1.5M16.5 13.5l3 2.5v3l-3-1.5"/></svg></span></div>
+        <div class="bk-h"><span class="patch" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" class="ring"/><circle cx="32" cy="32" r="23" class="ring2"/><ellipse cx="32" cy="34" rx="22" ry="8" transform="rotate(-20 32 34)" class="orbit"/><path d="M32 15c4 3 6 7.5 6 12.6V34H26v-6.4C26 22.5 28 18 32 15z" class="ship"/><circle cx="32" cy="25" r="2.2" class="win"/><path d="M26 30l-4 3.5V38l4-2M38 30l4 3.5V38l-4-2" class="ship"/><path d="M29.5 35.5c.6 3 1.4 4.6 2.5 6 1.1-1.4 1.9-3 2.5-6" class="fire"/><circle cx="16" cy="18" r="1" class="st"/><circle cx="48" cy="20" r="1.2" class="st"/><circle cx="46" cy="46" r=".9" class="st"/></svg></span><div><small>Ficha da missão</small><h3>Atlas</h3></div><button type="button" class="pp-flip js-volta"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.6"/><circle cx="19.4" cy="8.6" r="1.2" class="sat"/></svg>Voltar</button></div>
+        <p class="bk-lead">Você paga uma vez e o site passa a ser seu.</p>
+        <ul class="bk-list"><li><b>O site é 100% seu</b><span>Você recebe o código (todos os arquivos) e pode levar para onde quiser.</span></li><li><b>Pagou, está pago</b><span>Sem mensalidade e sem contrato. No cartão, o 12x inclui a taxa da maquininha.</span></li><li><b>Depois dos 30 dias</b><span>Cada alteração custa R$ 50.</span></li><li><b>Domínio no seu nome</b><span>No CNPJ da sua empresa. Renovação de R$ 40/ano, direto no registro.br.</span></li></ul>
+        <a class="btn gold js-wa" data-msg="Olá! Quero saber mais sobre o plano Atlas da Andromeda." href="#planos">Quero o Atlas</a>
+      </div></div>
     </div></div>
-    <div class="plan d1 rv"><span class="badge">Sem entrada</span><div class="body">
-      <div class="pp-h"><span class="pp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5c3 2.2 4.5 5.6 4.5 9.5v4.5h-9V12c0-3.9 1.5-7.3 4.5-9.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.5 13.5L4.5 16v3l3-1.5M16.5 13.5l3 2.5v3l-3-1.5M10 16.5v2.5M14 16.5v2.5"/></svg></span><h3>Delta</h3></div>
-      <p class="for">Para começar sem pagar nada na criação.</p>
-      <div class="price"><b>R$ 109</b><span>/mês</span></div>
-      <div class="plus">mínimo de <b>12 meses</b></div>
-      <ul>
-        <li>Tudo do plano Atlas</li>
-        <li>Sem valor de criação</li>
-        <li>Até 3 alterações por mês</li>
-      </ul>
-      <a class="btn ghost js-wa" data-msg="Olá! Quero saber mais sobre o plano Delta da Andromeda." href="#planos">Quero o Delta</a>
-    </div></div>
-    <div class="plan hot d2 rv"><span class="badge">Mais alterações</span><div class="body">
+    <div class="plan fx hot d1 rv"><span class="badge">Sem preocupação</span><div class="flip">
+      <div class="face front"><div class="body">
       <div class="pp-h"><span class="pp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5c3 2.2 4.5 5.6 4.5 9.5v4.5h-9V12c0-3.9 1.5-7.3 4.5-9.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.5 13.5L4.5 16v3l3-1.5M16.5 13.5l3 2.5v3l-3-1.5M10 16.5v2.5M14 16.5v2.5"/></svg></span><h3>Titan</h3></div>
-      <p class="for">Para quem atualiza o site com frequência.</p>
-      <div class="price"><b>R$ 129</b><span>/mês</span></div>
-      <div class="plus">mínimo de <b>12 meses</b></div>
+      <p class="for">Entrada menor e alterações todo mês, sem você se preocupar com nada.</p>
+      <div class="price"><b>R$ 99</b><span>/mês</span></div>
+      <div class="plus">+ <b>R$ 600</b> de entrada · mínimo de <b>12 meses</b></div>
       <ul>
-        <li>Tudo do plano Atlas</li>
-        <li>Sem valor de criação</li>
-        <li>Até 6 alterações por mês</li>
+        <li>Site feito sob medida</li>
+        <li>Prévia grátis antes de fechar</li>
+        <li><span>Hospedagem, cadeado (SSL) e <b>domínio inclusos</b></span></li>
+        <li><span><b>Até 2 alterações por mês</b></span></li>
       </ul>
-      <a class="btn gold js-wa" data-msg="Olá! Quero saber mais sobre o plano Titan da Andromeda." href="#planos">Quero o Titan</a>
+      <button type="button" class="btn gold js-vira" aria-controls="det-titan" aria-expanded="false"><span class="mais" aria-hidden="true">+</span>Detalhes</button>
+      </div></div>
+      <div class="face back" id="det-titan" aria-label="Detalhes do plano Titan"><div class="body bk">
+        <div class="cosmos" aria-hidden="true"><span class="gal"></span><span class="rkt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5c3 2.2 4.5 5.6 4.5 9.5v4.5h-9V12c0-3.9 1.5-7.3 4.5-9.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.5 13.5L4.5 16v3l3-1.5M16.5 13.5l3 2.5v3l-3-1.5"/></svg></span></div>
+        <div class="bk-h"><span class="patch" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" class="ring"/><circle cx="32" cy="32" r="23" class="ring2"/><ellipse cx="32" cy="34" rx="22" ry="8" transform="rotate(-20 32 34)" class="orbit"/><path d="M32 15c4 3 6 7.5 6 12.6V34H26v-6.4C26 22.5 28 18 32 15z" class="ship"/><circle cx="32" cy="25" r="2.2" class="win"/><path d="M26 30l-4 3.5V38l4-2M38 30l4 3.5V38l-4-2" class="ship"/><path d="M29.5 35.5c.6 3 1.4 4.6 2.5 6 1.1-1.4 1.9-3 2.5-6" class="fire"/><circle cx="16" cy="18" r="1" class="st"/><circle cx="48" cy="20" r="1.2" class="st"/><circle cx="46" cy="46" r=".9" class="st"/></svg></span><div><small>Ficha da missão</small><h3>Titan</h3></div><button type="button" class="pp-flip js-volta"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.6"/><circle cx="19.4" cy="8.6" r="1.2" class="sat"/></svg>Voltar</button></div>
+        <p class="bk-lead">Uma mensalidade fixa e eu cuido do site para você.</p>
+        <ul class="bk-list"><li><b>O que conta como alteração</b><span>Trocar fotos, preços, horários e textos. É só mandar no WhatsApp.</span></li><li><b>Domínio no seu nome</b><span>Registrado no CNPJ da sua empresa: ele é seu, mesmo se um dia cancelar.</span></li><li><b>Depois de 12 meses</b><span>Você continua no plano ou cancela e fica com o site, com o código (todos os arquivos).</span></li></ul>
+        <a class="btn gold js-wa" data-msg="Olá! Quero saber mais sobre o plano Titan da Andromeda." href="#planos">Quero o Titan</a>
+      </div></div>
     </div></div>
     </div>
-    <p class="fine rv">Nos planos mensais (Delta, Titan, Saturno e Júpiter), o contrato mínimo é de 12 meses. O domínio é registrado no nome da sua empresa: ele é seu, mesmo se um dia você cancelar.</p>
-  </div>
-  <div class="pp-group" id="pp-orb" role="tabpanel" aria-labelledby="tab-orb">
-    <div class="plans" style="text-align:left">
-    <div class="plan rv"><div class="body">
-      <div class="pp-h"><span class="pi marte" aria-hidden="true"></span><h3>Marte</h3></div>
-      <p class="for">Site e e-mail, pagando a criação e com a menor mensalidade.</p>
-      <div class="price"><b>R$ 900</b><span>na criação</span></div>
-      <div class="plus">+ <b>R$ 89/mês</b> de manutenção</div>
-      <ul>
-        <li>Site feito sob medida</li>
-        <li>Prévia grátis antes de fechar</li>
-        <li>Até 2 rodadas de ajustes na criação</li>
-        <li>Hospedagem, domínio .com.br e cadeado (SSL)</li>
-        <li><span><b>1 e-mail profissional</b> (contato@suaempresa.com.br)</span></li>
-        <li>E-mail configurado no celular e no computador</li>
-        <li>1 alteração por mês (fotos, horários, textos)</li>
-      </ul>
-      <a class="btn ghost js-wa" data-msg="Olá! Quero saber mais sobre o plano Marte da Andromeda." href="#planos">Quero o Marte</a>
-    </div></div>
-    <div class="plan d1 rv"><span class="badge">Sem entrada</span><div class="body">
-      <div class="pp-h"><span class="pi saturno" aria-hidden="true"></span><h3>Saturno</h3></div>
-      <p class="for">Site e e-mail, sem pagar nada na criação.</p>
-      <div class="price"><b>R$ 119</b><span>/mês</span></div>
-      <div class="plus">mínimo de <b>12 meses</b></div>
-      <ul>
-        <li>Site feito sob medida</li>
-        <li>Prévia grátis antes de fechar</li>
-        <li>Sem valor de criação</li>
-        <li>Até 3 rodadas de ajustes na criação</li>
-        <li>Hospedagem, domínio .com.br e cadeado (SSL)</li>
-        <li><span><b>1 e-mail profissional</b> com o nome da empresa</span></li>
-        <li>E-mail configurado no celular e no computador</li>
-        <li>Até 3 alterações por mês</li>
-        <li><span>E-mail adicional por <b>+&nbsp;R$&nbsp;17/mês</b> cada</span></li>
-      </ul>
-      <a class="btn ghost js-wa" data-msg="Olá! Quero saber mais sobre o plano Saturno da Andromeda." href="#planos">Quero o Saturno</a>
-    </div></div>
-    <div class="plan hot d2 rv"><span class="badge">Mais completo</span><div class="body">
-      <div class="pp-h"><span class="pi jupiter" aria-hidden="true"></span><h3>Júpiter</h3></div>
-      <p class="for">O mais completo: site, 3 e-mails e mais alterações.</p>
-      <div class="price"><b>R$ 149</b><span>/mês</span></div>
-      <div class="plus">mínimo de <b>12 meses</b></div>
-      <ul>
-        <li>Site feito sob medida</li>
-        <li>Prévia grátis antes de fechar</li>
-        <li>Sem valor de criação</li>
-        <li>Até 5 rodadas de ajustes na criação</li>
-        <li>Hospedagem, domínio .com.br e cadeado (SSL)</li>
-        <li><span><b>3 e-mails profissionais</b> com o nome da empresa</span></li>
-        <li>E-mails configurados no celular e no computador</li>
-        <li>Até 6 alterações por mês</li>
-        <li><span>E-mail adicional por <b>+&nbsp;R$&nbsp;17/mês</b> cada</span></li>
-      </ul>
-      <a class="btn gold js-wa" data-msg="Olá! Quero saber mais sobre o plano Júpiter da Andromeda." href="#planos">Quero o Júpiter</a>
-    </div></div>
-    </div>
-    <p class="fine rv">Nos planos mensais (Delta, Titan, Saturno e Júpiter), o contrato mínimo é de 12 meses. O domínio é registrado no nome da sua empresa: ele é seu, mesmo se um dia você cancelar.</p>
+    <p class="em-opc rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>E-mail profissional é opcional nos dois: <b>R$&nbsp;19,99/mês</b> por caixa.</span></p>
   </div>
   <div class="pp-group pp-wide" id="pp-email" role="tabpanel" aria-labelledby="tab-email">
     <div class="em">
@@ -774,12 +823,12 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
       </div>
     </div>
     <div class="em-plans">
-      <div class="em-p"><h3>1 caixa</h3><div class="v">R$ 19<small>/mês</small></div></div>
-      <div class="em-p hot"><span class="badge">Mais escolhido</span><h3>Até 3 caixas</h3><div class="v">R$ 39<small>/mês</small></div></div>
+      <div class="em-p hot"><h3>Cada caixa</h3><div class="v">R$ 19,99<small>/mês</small></div></div>
+      <div class="em-p"><h3>Instalação</h3><div class="v">Grátis</div><p class="em-s">pra quem tem site comigo</p></div>
     </div>
     <ul class="em-note">
-      <li><span>Instalação: <b>R$ 150</b> ou grátis pra quem tem site comigo</span></li>
-      <li><span>Caixa adicional: <b>R$ 17/mês</b></span></li>
+      <li><span>Só o e-mail, sem site comigo: instalação de <b>R$ 150</b></span></li>
+      <li><span>Quantas caixas quiser: contato@, vendas@, financeiro@…</span></li>
       <li><span>Contrato mínimo de 12 meses</span></li>
       <li><span>Ainda não tem domínio? O .com.br custa R$ 40/ano e fica no nome da sua empresa.</span></li>
     </ul>
@@ -825,9 +874,9 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
     <details><summary>O site funciona junto com meu Instagram e WhatsApp?</summary><p>Sim. O site leva o cliente ao seu WhatsApp e às suas redes, e as suas redes levam o cliente ao site. Um reforça o outro.</p></details>
     <details><summary>Quanto tempo leva para ficar pronto?</summary><p>Depende do site e de quando recebo o material, mas a prévia costuma sair rápido. Combinamos o prazo antes de começar.</p></details>
     <details><summary>O domínio fica no meu nome?</summary><p>Sim. O endereço (como suaempresa.com.br) é registrado no seu CPF ou CNPJ. Ele é seu.</p></details>
-    <details><summary>E se eu quiser mudar algo depois?</summary><p>As alterações do mês já estão incluídas no plano: trocar fotos, horários, telefone ou textos. É só me chamar.</p></details>
+    <details><summary>E se eu quiser mudar algo depois?</summary><p>No Titan, até 2 alterações por mês já estão incluídas: trocar fotos, preços, horários, telefone ou textos. No Atlas, os primeiros 30 dias depois da entrega são grátis e, depois, cada alteração custa R$ 50. É só me chamar.</p></details>
     <details><summary>Não entendo nada de sites. Como vou cuidar disso?</summary><p>Você não precisa entender. Eu cuido da criação, da publicação e da manutenção, e explico tudo de um jeito simples. Você cuida da sua empresa; eu cuido do site.</p></details>
-    <details><summary>Posso contratar só o e-mail ou só o sistema?</summary><p>Pode. O e-mail sozinho começa em R$ 19/mês para 1 caixa, ou R$ 39/mês para até 3 caixas. A empresa precisa de um domínio, como suaempresa.com.br; se ainda não tiver, eu registro no seu nome. O sistema é orçado à parte, depois de uma conversa.</p></details>
+    <details><summary>Posso contratar só o e-mail ou só o sistema?</summary><p>Pode. O e-mail custa R$ 19,99/mês por caixa, mais R$ 150 de instalação para quem não tem site comigo. A empresa precisa de um domínio, como suaempresa.com.br; se ainda não tiver, eu registro no seu nome. O sistema é orçado à parte, depois de uma conversa.</p></details>
     <details><summary>Como funciona um sistema sob medida?</summary><p>Primeiro conversamos sobre a rotina da empresa: o que vende, o que controla no caderno ou na planilha. Depois eu monto o sistema em etapas, você testa e ajustamos até ficar do jeito que vocês trabalham.</p></details>
   </div>
 </div></section>
@@ -844,10 +893,27 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 </section>
 </main>
 
-<footer><div class="in">
-  <span style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><g stroke="rgba(170,190,255,.55)" stroke-width="1.1" stroke-linecap="round"><line x1="12.5" y1="11.7" x2="22.0" y2="12.7"/><line x1="22.0" y1="12.7" x2="30.7" y2="21.2"/><line x1="30.7" y1="21.2" x2="31.0" y2="27.4"/><line x1="31.0" y1="27.4" x2="26.4" y2="34.1"/><line x1="5.0" y1="24.7" x2="14.1" y2="26.2"/><line x1="14.1" y1="26.2" x2="26.4" y2="34.1"/><line x1="26.4" y1="34.1" x2="41.8" y2="40.5"/><line x1="41.8" y1="40.5" x2="42.4" y2="34.9"/><line x1="42.4" y1="34.9" x2="46.7" y2="24.5"/><line x1="46.7" y1="24.5" x2="55.7" y2="15.0"/><line x1="51.3" y1="13.7" x2="55.7" y2="15.0"/><line x1="55.7" y1="15.0" x2="59.0" y2="10.6"/><line x1="41.8" y1="40.5" x2="55.7" y2="41.8"/><line x1="41.8" y1="40.5" x2="42.0" y2="50.5"/><line x1="42.0" y1="50.5" x2="38.9" y2="53.4"/></g><g fill="#eef2ff"><circle cx="12.5" cy="11.7" r="2.0"/><circle cx="22.0" cy="12.7" r="1.5"/><circle cx="30.7" cy="21.2" r="1.5"/><circle cx="31.0" cy="27.4" r="1.5"/><circle cx="26.4" cy="34.1" r="2.3"/><circle cx="14.1" cy="26.2" r="1.5"/><circle cx="5.0" cy="24.7" r="2.1"/><circle cx="41.8" cy="40.5" r="3.4" fill="#ffd58a"/><circle cx="42.4" cy="34.9" r="1.5"/><circle cx="46.7" cy="24.5" r="1.5"/><circle cx="55.7" cy="15.0" r="2.3"/><circle cx="51.3" cy="13.7" r="1.5"/><circle cx="59.0" cy="10.6" r="1.9"/><circle cx="55.7" cy="41.8" r="2.0"/><circle cx="42.0" cy="50.5" r="1.5"/><circle cx="38.9" cy="53.4" r="2.0"/></g></svg><span><b style="color:var(--ink)">Andromeda</b> · Lucas Buhrer</span></span>
-  <span>Sites, e-mail e sistemas para pequenas empresas · <span id="ano">2026</span></span>
-</div></footer>
+<footer>
+  <div class="in ft">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#topo" aria-label="Andromeda, voltar ao início"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><g stroke="rgba(170,190,255,.55)" stroke-width="1.1" stroke-linecap="round"><line x1="12.5" y1="11.7" x2="22.0" y2="12.7"/><line x1="22.0" y1="12.7" x2="30.7" y2="21.2"/><line x1="30.7" y1="21.2" x2="31.0" y2="27.4"/><line x1="31.0" y1="27.4" x2="26.4" y2="34.1"/><line x1="5.0" y1="24.7" x2="14.1" y2="26.2"/><line x1="14.1" y1="26.2" x2="26.4" y2="34.1"/><line x1="26.4" y1="34.1" x2="41.8" y2="40.5"/><line x1="41.8" y1="40.5" x2="42.4" y2="34.9"/><line x1="42.4" y1="34.9" x2="46.7" y2="24.5"/><line x1="46.7" y1="24.5" x2="55.7" y2="15.0"/><line x1="51.3" y1="13.7" x2="55.7" y2="15.0"/><line x1="55.7" y1="15.0" x2="59.0" y2="10.6"/><line x1="41.8" y1="40.5" x2="55.7" y2="41.8"/><line x1="41.8" y1="40.5" x2="42.0" y2="50.5"/><line x1="42.0" y1="50.5" x2="38.9" y2="53.4"/></g><g fill="#eef2ff"><circle cx="12.5" cy="11.7" r="2.0"/><circle cx="22.0" cy="12.7" r="1.5"/><circle cx="30.7" cy="21.2" r="1.5"/><circle cx="31.0" cy="27.4" r="1.5"/><circle cx="26.4" cy="34.1" r="2.3"/><circle cx="14.1" cy="26.2" r="1.5"/><circle cx="5.0" cy="24.7" r="2.1"/><circle cx="41.8" cy="40.5" r="3.4" fill="#ffd58a"/><circle cx="42.4" cy="34.9" r="1.5"/><circle cx="46.7" cy="24.5" r="1.5"/><circle cx="55.7" cy="15.0" r="2.3"/><circle cx="51.3" cy="13.7" r="1.5"/><circle cx="59.0" cy="10.6" r="1.9"/><circle cx="55.7" cy="41.8" r="2.0"/><circle cx="42.0" cy="50.5" r="1.5"/><circle cx="38.9" cy="53.4" r="2.0"/></g></svg><b>Andromeda</b></a>
+      <p>Sites, e-mail profissional e sistemas para pequenas empresas.</p>
+      <p class="ft-by">Feito por Lucas Buhrer</p>
+    </div>
+    <nav class="ft-col" aria-label="Rodapé">
+      <h4>Navegação</h4>
+      <a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="ft-col">
+      <h4>Fale comigo</h4>
+      <a class="ft-wa js-wa" href="#planos"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span><b>(41) 99279-7494</b><small>WhatsApp · prévia grátis, sem compromisso</small></span></a>
+    </div>
+  </div>
+  <div class="in ft-bar">
+    <span>© <span id="ano">2026</span> Andromeda. Todos os direitos reservados.</span>
+    <a href="#topo" class="ft-top">Voltar ao topo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+  </div>
+</footer>
 
 <a class="wa js-wa" href="#planos" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
 
@@ -859,7 +925,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
    Exemplo: '5546999998888'. Enquanto estiver vazio, os botões
    levam para a seção de planos.
    ============================================================ */
-var WHATSAPP = '';
+var WHATSAPP = '5541992797494';
 var MSG_PADRAO = 'Olá! Vi o site da Andromeda e quero uma prévia grátis do site da minha empresa.';
 
 (function(){
@@ -1047,6 +1113,20 @@ var MSG_PADRAO = 'Olá! Vi o site da Andromeda e quero uma prévia grátis do si
     });
   });
   if (tabs.length){ document.getElementById('case-sys').hidden = true; tabs[1].tabIndex = -1; }
+
+
+  /* ---------- planos: virar o card (ficha da missão) ---------- */
+  document.querySelectorAll('.plan.fx').forEach(function(card){
+    var vira = card.querySelector('.js-vira'), volta = card.querySelector('.js-volta');
+    var front = card.querySelector('.front'), back = card.querySelector('.back');
+    var foco = function(face, on){ face.querySelectorAll('a,button').forEach(function(el){ if (on) el.removeAttribute('tabindex'); else el.setAttribute('tabindex', '-1'); }); face.setAttribute('aria-hidden', on ? 'false' : 'true'); };
+    var estado = function(on){ card.classList.toggle('on', on); vira.setAttribute('aria-expanded', on ? 'true' : 'false'); foco(back, on); foco(front, !on); };
+    estado(false);
+    vira.addEventListener('click', function(){ if (typeof paraAuto === 'function') paraAuto(); card.classList.remove('hold'); estado(true); setTimeout(function(){ volta.focus({preventScroll:true}); }, 350); });
+    volta.addEventListener('click', function(){ estado(false); card.classList.add('hold'); setTimeout(function(){ vira.focus({preventScroll:true}); }, 350); });
+    card.addEventListener('mouseenter', function(){ if (typeof paraAuto === 'function') paraAuto(); });
+    card.addEventListener('keydown', function(e){ if (e.key === 'Escape' && card.classList.contains('on')){ estado(false); vira.focus(); } });
+  });
 
   /* ---------- abas de planos, com troca automática sutil ---------- */
   var psw = document.querySelector('.ps-sw');
